@@ -1,0 +1,72 @@
+step 1 : create a work space 
+
+ng new banking-mfe --create-application=false 
+
+  
+
+step 2 : create a shell/host application 
+
+ng g application bank-shell --routing --style=css --standalone 
+
+  
+
+step 3 : create individual MFEs 
+
+ng g application loan-mfe --routing --style=css --standalone 
+
+ng g application insurance-mfe --routing --style=css --standalone 
+
+ng g application bank-mfe --routing --style=css --standalone 
+
+step 4 : install native fedaration 
+npm i @angular-architects/native-federation
+
+step 5 : tell native fedaration which are host and remote apps
+host : ng g @angular-architects/native-federation:init --project bank-shell --port 4200 --type dynamic-host
+remote : ng g @angular-architects/native-federation:init --project insurance-mfe --port 4201 --type remote
+remote : ng g @angular-architects/native-federation:init --project loan-mfe --port 4202 --type remote
+remote : ng g @angular-architects/native-federation:init --project bank-mfe --port 4203 --type remote
+
+step 6 : add features in MFEs and mfe routes
+
+export const routes: Routes = [
+    {
+        path: '', component: Dashboard
+    },
+    {
+        path :'add-loan',component : AddLoan
+    } 
+];
+
+step 7 : expose route of each MFE from fedaration.config.mjs
+'./Routes': './projects/bank-mfe/src/app/app.routes.ts'
+
+step 8 : from shell app configure remote routes when to load them in app.rounte.ts
+export const routes: Routes = [
+    {
+        path: 'loan',loadChildren :
+        ()=> loadRemoteModule('loan-mfe','./Routes').then((m) => m.routes)
+    },
+    {
+        path: 'insurance',loadChildren :
+        ()=> loadRemoteModule('insurance-mfe','./Routes').then((m) => m.routes)
+    }
+    ,
+    {
+        path: 'bank',loadChildren :
+        ()=> loadRemoteModule('bank-mfe','./Routes').then((m) => m.routes)
+    }
+];
+
+step 8 : add navigation to MFes in shell app 
+<a routerLink="loan">Loan</a>
+<a routerLink="insurance">Insurance</a>
+<router-outlet></router-outlet>
+
+step 9 : runs all the apps check if its working 
+ng serve bank-shell
+ng serve loan-mfe
+ng serve insurance-mfe
+ng serve bank-mfe
+
+

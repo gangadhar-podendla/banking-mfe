@@ -1,0 +1,28 @@
+.home {
+  padding: 1.5rem;
+}
+.cards {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 220px;
+  padding: 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  color: #111827;
+  font-weight: 600;
+  text-decoration: none;
+}
+.card:hover {
+  border-color: #1f2937;
+}
+.card span {
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: #6b7280;
+}

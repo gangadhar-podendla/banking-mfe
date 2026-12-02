@@ -1,0 +1,40 @@
+:host {
+  display: flex;
+  min-height: calc(100vh - 56px); /* fill the area below the shell's main nav */
+  font-family: system-ui, sans-serif;
+  --accent: #0f766e;
+}
+.site-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 0 0 220px;
+  padding: 1rem 0.75rem;
+  background: #f4f5f7;
+  border-right: 3px solid var(--accent);
+}
+.site-title {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--accent);
+  padding: 0 0.75rem 0.75rem;
+  margin-bottom: 0.25rem;
+  border-bottom: 1px solid #e3e5e8;
+}
+.site-nav a {
+  padding: 0.55rem 0.75rem;
+  border-radius: 4px;
+  color: #333;
+  text-decoration: none;
+}
+.site-nav a:hover {
+  background: #e3e5e8;
+}
+.site-nav a.active {
+  background: var(--accent);
+  color: #fff;
+}
+.site-content {
+  flex: 1;
+  padding: 1.5rem;
+}

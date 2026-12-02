@@ -1,4 +1,12 @@
-<a routerLink="loan">Loan</a> ||
-<a routerLink="insurance">Insurance</a> ||
-<a routerLink="bank">Bank</a>
-<router-outlet></router-outlet>
+<header class="main-nav">
+  <a class="brand" routerLink="/">Bank Portal</a>
+  <nav>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/bank" routerLinkActive="active">Banking</a>
+    <a routerLink="/loan" routerLinkActive="active">Loans</a>
+    <a routerLink="/insurance" routerLinkActive="active">Insurance</a>
+  </nav>
+</header>
+<main>
+  <router-outlet />
+</main>

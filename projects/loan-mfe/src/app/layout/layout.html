@@ -1,0 +1,14 @@
+<nav class="site-nav">
+  <span class="site-title">Loans</span>
+  @for (link of links; track link.path) {
+    <a
+      [routerLink]="link.path"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: link.exact }"
+      >{{ link.label }}</a
+    >
+  }
+</nav>
+<div class="site-content">
+  <router-outlet />
+</div>

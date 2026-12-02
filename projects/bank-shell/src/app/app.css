@@ -1,0 +1,36 @@
+:host {
+  display: block;
+  font-family: system-ui, sans-serif;
+}
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0 1.5rem;
+  height: 56px;
+  background: #1f2937;
+}
+.brand {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+.main-nav nav {
+  display: flex;
+  gap: 0.25rem;
+}
+.main-nav nav a {
+  color: #d1d5db;
+  text-decoration: none;
+  padding: 0.5rem 0.9rem;
+  border-radius: 4px;
+}
+.main-nav nav a:hover {
+  color: #fff;
+  background: #374151;
+}
+.main-nav nav a.active {
+  color: #fff;
+  background: #4b5563;
+}
